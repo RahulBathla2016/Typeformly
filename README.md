@@ -2,6 +2,14 @@
 
 An editorial, conversational form builder and interactive survey platform inspired by **Typeform**, built with **Next.js**, **TypeScript**, **Tailwind CSS**, **Framer Motion**, and **FastAPI**.
 
+## Live Demo
+
+- **Frontend (Web App):** https://typeformly.vercel.app
+- **Backend API (Swagger Docs):** https://typeformly.onrender.com/docs
+- **Backend Health Check:** https://typeformly.onrender.com/health
+
+> **Note for Evaluators:** The backend is hosted on Render's free tier, which spins down after 15 minutes of inactivity. Please open the **Backend Health Check** (or **Backend API**) link first and wait ~30–50 seconds for the server to wake up, then open/refresh the **Frontend** link.
+
 ## Key Features
 
 - **Editorial Landing Page:** Alternating Deep Plum (`#261E24`) and Warm Alabaster (`#FAF8F5`) bands, Georgia serif typography, interactive ASK / ACT / LEARN stages, frosted glass mega-menus, full-bleed tech-stack marquees, and Ask Ty quick-launch.
@@ -25,12 +33,3 @@ python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
-```
-
-### Frontend (Next.js)
-```bash
-cd frontend
-cp .env.local.example .env.local
-npm install
-npm run dev
-```
