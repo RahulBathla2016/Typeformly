@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Creator app tokens */
+  --ink: #262627; --ink-soft: #5E5E5F; --ink-muted: #9B9B9C;
+  --bg: #FFFFFF; --bg-subtle: #F7F7F5; --bg-hover: #F0F0EE; --border: #E6E6E3;
+  --accent: #0445AF; --accent-soft: #E8F0FB;
+  --success: #1F9D6B; --danger: #D6403F; --warning: #E8A317;
+  --pastel-1: #F5E6D3; --pastel-2: #D9E8E4; --pastel-3: #E3DDF3; --pastel-4: #F8DAD3; --pastel-5: #DCE8F5;
+  --font-ui: "Inter Variable", "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-form: "Karla Variable", Karla, system-ui, -apple-system, sans-serif;
+
+  /* Respondent theme (overridden per form via inline style / [data-form-theme]) */
+  --form-bg: #FFFFFF; --form-question: #262627; --form-answer: #0445AF;
+  --form-button-bg: #0445AF; --form-button-text: #FFFFFF;
+}
+
+.dark {
+  --ink: #F2F2F0; --ink-soft: #B5B5B3; --ink-muted: #7C7C7A;
+  --bg: #141415; --bg-subtle: #1B1B1D; --bg-hover: #242427; --border: #2E2E31;
+  --accent: #6EA2F5; --accent-soft: #1B2A45;
+  --success: #3CC48E; --danger: #F0605F; --warning: #F2B53D;
+  color-scheme: dark;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body { @apply bg-bg-subtle font-sans text-[14px] leading-5 tracking-tight text-ink; }
+  h1 { @apply text-[24px] font-semibold leading-8; }
+  /* Focus ring on every interactive element */
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  :focus:not(:focus-visible) { outline: none; }
+  ::selection { background: var(--accent-soft); }
+}
+
+@layer components {
+  /* ---------- Respondent surface ---------- */
+  .form-root { background: var(--form-bg); color: var(--form-question); font-family: var(--form-font, var(--font-form));
+               min-height: 100dvh; letter-spacing: 0; }
+  .form-title { font-size: 24px; line-height: 30px; font-weight: 500; }
+  .form-desc { font-size: 20px; line-height: 28px; opacity: .7; }
+  @media (min-width: 768px) { .form-title { font-size: 30px; line-height: 36px; } }
+
+  .form-input {
+    width: 100%; background: transparent; color: var(--form-answer); font-size: 30px; line-height: 40px; font-weight: 400;
+    padding: 4px 0 8px; border: 0; border-radius: 0; outline: none; resize: none;
+    box-shadow: 0 1px 0 0 color-mix(in srgb, var(--form-answer) 30%, transparent);
+    transition: box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .form-input::placeholder { color: var(--form-answer); opacity: .4; }
+  .form-input:focus, .form-input:focus-visible { outline: none; box-shadow: 0 2px 0 0 var(--form-answer); }
+  @media (max-width: 767px) { .form-input { font-size: 24px; line-height: 32px; } }
+
+  .form-choice {
+    display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; text-align: left;
+    color: var(--form-answer); font-size: 20px; border-radius: 8px; cursor: pointer;
+    background: color-mix(in srgb, var(--form-answer) 8%, transparent);
+    border: 1px solid color-mix(in srgb, var(--form-answer) 60%, transparent);
+    transition: background-color 150ms ease, box-shadow 150ms ease;
+  }
+  .form-choice:hover { background: color-mix(in srgb, var(--form-answer) 15%, transparent); }
+  /* 2px border without layout shift: 1px border + 1px ring */
+  .form-choice[data-selected="true"] { background: color-mix(in srgb, var(--form-answer) 20%, transparent);
+                                       box-shadow: 0 0 0 1px var(--form-answer); border-color: var(--form-answer); }
+  .form-keycap { display: grid; place-items: center; width: 24px; height: 24px; flex: none; font-size: 12px; font-weight: 600;
+                 border-radius: 4px; background: var(--form-bg); border: 1px solid color-mix(in srgb, var(--form-answer) 60%, transparent); }
+  .form-choice[data-selected="true"] .form-keycap { background: var(--form-answer); color: var(--form-bg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* 105% editorial scale at 100% browser zoom */
+html {
+  zoom: 1.05;
+}
